@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contanos tu proyecto de construcción en Entre Ríos. Te respondemos por WhatsApp, teléfono o formulario. Grupo DEN, Victoria." />
+  <title>Gracias por tu consulta | Grupo DEN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── CONTACTO-SPECIFIC ───────────────────────────── */
+
+    /* Main layout */
+    .contact-section { padding: clamp(64px,9vw,120px) var(--gutter); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .contact-layout { grid-template-columns: 1fr; } }
+
+    /* ─ Sidebar ──── */
+    .contact-sidebar { position: sticky; top: 92px; }
+
+    .sidebar-card {
+      background: var(--ink);
+      padding: 40px 36px;
+    }
+    .sidebar-tag {
+      font-size: 9.5px; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold);
+      font-weight: 600; margin-bottom: 20px; display: block;
+    }
+    .sidebar-card h3 {
+      font-family: var(--font-display);
+      font-size: 28px; font-weight: 300;
+      color: #fff; line-height: 1.2; margin-bottom: 16px;
+    }
+    .sidebar-card > p {
+      font-size: 13px; color: rgba(255,255,255,0.46);
+      font-weight: 300; line-height: 1.8;
+    }
+    .sidebar-divider {
+      height: 1px; background: rgba(255,255,255,0.08);
+      margin: 28px 0;
+    }
+
+    .contact-item {
+      display: flex; align-items: flex-start;
+      gap: 14px; margin-bottom: 18px;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .ci-icon {
+      width: 32px; height: 32px; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.10);
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .ci-icon svg {
+      width: 13px; height: 13px; stroke: var(--gold);
+      fill: none; stroke-width: 1.5;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .ci-detail strong {
+      display: block; font-size: 9.5px;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.28); font-weight: 500; margin-bottom: 3px;
+    }
+    .ci-detail a, .ci-detail span {
+      font-size: 13px; color: rgba(255,255,255,0.62);
+      text-decoration: none; font-weight: 300;
+      line-height: 1.6; transition: color 0.2s; display: block;
+    }
+    .ci-detail a:hover { color: var(--gold); }
+
+    .sidebar-social {
+      background: #181818;
+      padding: 18px 36px;
+      display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-social span {
+      font-size: 9.5px; letter-spacing: 0.20em;
+      text-transform: uppercase; color: rgba(255,255,255,0.28);
+    }
+    .sidebar-social a {
+      font-size: 12.5px; color: rgba(255,255,255,0.46);
+      text-decoration: none; font-weight: 300;
+      transition: color 0.2s;
+    }
+    .sidebar-social a:hover { color: var(--red); }
+
+    /* ─ Process steps (sidebar) ──── */
+    .process-list { margin-top: 32px; }
+    .process-list-title {
+      font-size: 9.5px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: rgba(255,255,255,0.28);
+      font-weight: 500; margin-bottom: 16px;
+    }
+    .process-list-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .process-list-item:last-child { border-bottom: none; }
+    .pl-num {
+      font-family: var(--font-display); font-size: 20px;
+      font-weight: 300; color: rgba(255,255,255,0.18); flex-shrink: 0;
+      line-height: 1; margin-top: 1px;
+    }
+    .pl-text strong {
+      display: block; font-size: 11.5px; font-weight: 500;
+      color: rgba(255,255,255,0.72); margin-bottom: 3px;
+    }
+    .pl-text p {
+      font-size: 12px; color: rgba(255,255,255,0.36);
+      font-weight: 300; line-height: 1.5;
+    }
+
+    /* ─ Form panel ──── */
+    .form-panel {}
+
+    .form-header { margin-bottom: 32px; }
+    .form-intro-box {
+      border-left: 2px solid var(--red);
+      padding: 18px 24px;
+      background: rgba(192,39,30,0.04);
+      margin-bottom: 28px;
+    }
+    .form-intro-box p {
+      font-size: 14px; color: var(--ink-soft);
+      font-weight: 300; line-height: 1.8;
+    }
+    .form-intro-box p strong { font-weight: 600; color: var(--ink); }
+
+    /* Checklist of fields */
+    .fields-check {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-bottom: 32px;
+    }
+    @media (max-width: 600px) { .fields-check { grid-template-columns: 1fr; } }
+
+    .field-check-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px;
+      background: var(--white); border: 1px solid var(--border);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field-check-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 14px rgba(0,0,0,0.05);
+    }
+    .fci-box {
+      width: 18px; height: 18px; flex-shrink: 0;
+      border: 1.5px solid var(--red);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fci-box svg {
+      width: 10px; height: 10px; stroke: var(--red);
+      fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .field-check-item span {
+      font-size: 12.5px; font-weight: 400; color: var(--ink-soft);
+    }
+
+
+    /* Formulario de evaluación */
+    .eval-wrapper { background: var(--white); border: 1px solid var(--border); }
+    .eval-topbar { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .eval-topbar-left { display: flex; align-items: center; gap: 10px; }
+    .eval-dot { width: 8px; height: 8px; background: var(--red); flex-shrink: 0; }
+    .eval-title { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--ink); }
+    .eval-step { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+    .eval-progress { height: 3px; background: var(--surface-alt); }
+    .eval-progress-bar { height: 100%; width: 50%; background: var(--red); transition: width .4s var(--ease-out); }
+    .eval-form { padding: 28px 24px 32px; }
+    .eval-form fieldset { border: 0; display: flex; flex-direction: column; }
+    .eval-form legend, .eval-label { font-size: 14px; font-weight: 500; color: var(--ink); margin: 22px 0 10px; padding: 0; }
+    .eval-form fieldset > legend:first-child { margin-top: 0; }
+    .eval-opt { font-weight: 300; color: var(--ink-muted); font-size: 12.5px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; cursor: pointer; }
+    .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .opt span { display: inline-block; padding: 10px 14px; border: 1px solid var(--border-strong); font-size: 13px; color: var(--ink-soft); background: var(--white); transition: border-color .2s, background .2s, color .2s; }
+    .opt:hover span { border-color: var(--red); }
+    .opt input:checked + span { background: var(--red); border-color: var(--red); color: #fff; }
+    .opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .eval-input { width: 100%; padding: 12px 14px; border: 1px solid var(--border-strong); font: inherit; font-size: 14px; color: var(--ink); background: var(--white); border-radius: 0; }
+    .eval-input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(192,39,30,0.10); }
+    textarea.eval-input { resize: vertical; }
+    .eval-error { color: var(--red); font-size: 12.5px; min-height: 18px; margin: 16px 0 4px; }
+    .eval-next { align-self: flex-start; }
+    .eval-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .eval-hidden { position: absolute; left: -9999px; }
+    @media (max-width: 600px) { .eval-form { padding: 22px 18px 26px; } .opt span { font-size: 12.5px; padding: 9px 12px; } }
+
+    /* Privacy note */
+    .privacy-note {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-top: 18px; padding: 14px 18px;
+      border: 1px solid var(--border);
+      background: rgba(14,14,14,0.02);
+    }
+    .privacy-note svg {
+      width: 13px; height: 13px; stroke: var(--ink-muted);
+      fill: none; stroke-width: 1.5;
+      stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .privacy-note p {
+      font-size: 11.5px; color: var(--ink-muted);
+      font-weight: 300; line-height: 1.65;
+    }
+
+    /* ─ WhatsApp floating btn ──── */
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 300;
+      width: 52px; height: 52px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+    }
+    .whatsapp-float svg {
+      width: 26px; height: 26px; fill: #fff;
+    }
+
+    /* ── RESPONSIVE FIXES CONTACTO ──────────────────── */
+    @media (max-width: 960px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-sidebar { position: static; }
+    }
+    @media (max-width: 768px) {
+      .contact-section { padding: 48px 24px; }
+      .sidebar-card { padding: 28px 24px; }
+      .sidebar-social { padding: 16px 24px; }
+      .fields-check { grid-template-columns: 1fr; }
+      .form-intro-box { padding: 16px 18px; }
+    }
+    @media (max-width: 480px) {
+      .privacy-note { padding: 12px 14px; }
+      .process-list-item { padding: 12px 0; }
+    }
+  
+    .gracias { min-height: 70vh; display: flex; align-items: center; padding: 140px var(--gutter) 80px; background: var(--surface); }
+    .gracias-box { max-width: 640px; }
+    .gracias h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; color: var(--ink); margin-bottom: 20px; }
+    .gracias h1 em { font-style: italic; color: var(--red); }
+    .gracias p { font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--ink-soft); margin-bottom: 28px; }
+    .gracias-wa { background: #25D366; color: #fff; }
+    .gracias-wa:hover { background: #1fb457; }
+    .gracias-links { margin-top: 28px; font-size: 13px; }
+    .gracias-links a { color: var(--ink-soft); margin-right: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────────────────────── -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo" aria-label="Grupo DEN inicio">
+      <div class="nav-logo-mark"><span>GD</span></div>
+      <div class="nav-logo-text">
+        <strong>GrupoDen</strong>
+        <small>Propiedades y Desarrollo</small>
+      </div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navList">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="obras.html">Obras</a></li>
+      <li><a href="acerca.html">Nosotros</a></li>
+      <li><a href="contacto.html" class="active">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── GRACIAS ───────────────────────────────────────── -->
+  <main class="gracias">
+    <div class="gracias-box">
+      <div class="section-label" style="margin-bottom:14px;">
+        <span class="section-label-dot"></span>
+        <span>Consulta recibida</span>
+      </div>
+      <h1>¡Gracias<span id="graciasNombre"></span>! <em>Ya tenemos tu proyecto</em></h1>
+      <p>Revisamos tu consulta y te contactamos por WhatsApp. Si querés avanzar más rápido, escribinos ahora: el mensaje ya va con los datos de tu proyecto.</p>
+      <a id="graciasWa" class="btn gracias-wa" href="https://wa.me/5493436414641?text=Hola%2C%20acabo%20de%20completar%20la%20evaluaci%C3%B3n%20de%20mi%20proyecto%20en%20la%20web." target="_blank" rel="noopener">
+        Seguir por WhatsApp
+        <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <div class="gracias-links"><a href="obras.html">Ver obras realizadas</a><a href="index.html">Volver al inicio</a></div>
+    </div>
+  </main>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <div class="footer-logo-mark"><span>GD</span></div>
+          <div class="footer-logo-text">
+            <strong>GrupoDen</strong>
+            <small>Propiedades y Desarrollo</small>
+          </div>
+        </a>
+        <p>Diseño, ejecución y desarrollo inmobiliario en Victoria, Entre Ríos.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Páginas</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="obras.html">Obras realizadas</a></li>
+          <li><a href="acerca.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contacto</div>
+        <div class="footer-contact-item">
+          <div class="fc-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81 19.79 19.79 0 01.06 1.18 2 2 0 012.03 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+          </div>
+          <div>
+            <a href="tel:+5493436619727">+54 9 3436 619727</a><br />
+            <a href="tel:+5493436414641">+54 9 3436 414641</a>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="fc-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <a href="mailto:administracion@denispropiedades.com">administracion@denispropiedades.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <div class="fc-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span>Victoria, Entre Ríos</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Grupo DEN S.A. · <a href="mailto:administracion@denispropiedades.com">administracion@denispropiedades.com</a></p>
+      <div class="footer-social">
+        <span>Instagram</span>
+        <a href="https://instagram.com/grupo.den" target="_blank" rel="noopener">@grupo.den</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── WHATSAPP FLOAT ─────────────────────────────────── -->
+  <a href="https://wa.me/5493436414641?text=Hola%2C%20me%20interesa%20iniciar%20un%20proyecto%20con%20Grupo%20DEN." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 01-3.3-2.89c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 00-.66.31 2.77 2.77 0 00-.86 2.06 4.8 4.8 0 001 2.55 11 11 0 004.22 3.73c1.57.68 2.19.74 2.98.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
+  </a>
+
+
+  <script>
+  (function(){
+    'use strict';
+    document.documentElement.classList.add('js-ready');
+    var navbar=document.getElementById('navbar');
+    var toggle=document.getElementById('navToggle');
+    var navList=document.getElementById('navList');
+    if(navbar){window.addEventListener('scroll',function(){navbar.classList.toggle('scrolled',window.scrollY>20);},{passive:true});}
+    if(toggle&&navList){
+      toggle.addEventListener('click',function(){var o=navList.classList.toggle('open');toggle.classList.toggle('open',o);toggle.setAttribute('aria-expanded',String(o));});
+      navList.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){navList.classList.remove('open');toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');});});
+    }
+    var els=document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window&&els.length){
+      var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px'});
+      els.forEach(function(el){io.observe(el);});
+    } else {els.forEach(function(el){el.classList.add('visible');});}
+    
+  })();
+
+  /* Mensaje de WhatsApp con los datos de la consulta */
+  (function(){
+    var d = null;
+    try { d = JSON.parse(sessionStorage.getItem('grupoden_consulta') || 'null'); } catch(_) {}
+    if (!d) return;
+    if (d.nombre) document.getElementById('graciasNombre').textContent = ', ' + d.nombre.split(' ')[0];
+    var msg = 'Hola, soy ' + (d.nombre || '') + '. Acabo de completar la evaluación en la web. ' +
+      'Quiero hacer: ' + d.tipo + ' en ' + d.ubicacion + '. Superficie: ' + d.superficie + '. ' +
+      'Terreno: ' + d.terreno + '. Inicio: ' + d.inicio + '.';
+    document.getElementById('graciasWa').href = 'https://wa.me/5493436414641?text=' + encodeURIComponent(msg);
+    /* Acá se registra la conversión cuando estén instalados el Pixel de Meta y GA4:
+       if (window.fbq) fbq('track', 'Lead');
+       if (window.gtag) gtag('event', 'generate_lead'); */
+  })();
+  </script>
+</body>
+</html>

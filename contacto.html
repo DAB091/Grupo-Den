@@ -167,38 +167,37 @@
       font-size: 12.5px; font-weight: 400; color: var(--ink-soft);
     }
 
-    /* Google Form wrapper */
-    .gform-wrapper {
-      background: var(--white);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .gform-topbar {
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center;
-      justify-content: space-between;
-      background: var(--white);
-    }
-    .gform-topbar-left {
-      display: flex; align-items: center; gap: 10px;
-    }
-    .gform-dot { width: 8px; height: 8px; background: var(--red); flex-shrink: 0; }
-    .gform-title {
-      font-size: 11px; letter-spacing: 0.16em;
-      text-transform: uppercase; font-weight: 600; color: var(--ink);
-    }
-    .gform-badge {
-      font-size: 9.5px; letter-spacing: 0.10em;
-      text-transform: uppercase; font-weight: 500;
-      color: var(--ink-muted);
-      border: 1px solid var(--border-strong);
-      padding: 4px 10px;
-    }
-    .gform-iframe {
-      display: block; width: 100%;
-      min-height: 820px; border: none;
-    }
+
+    /* Formulario de evaluación */
+    .eval-wrapper { background: var(--white); border: 1px solid var(--border); }
+    .eval-topbar { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .eval-topbar-left { display: flex; align-items: center; gap: 10px; }
+    .eval-dot { width: 8px; height: 8px; background: var(--red); flex-shrink: 0; }
+    .eval-title { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--ink); }
+    .eval-step { white-space: nowrap; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+    .eval-progress { height: 3px; background: var(--surface-alt); }
+    .eval-progress-bar { height: 100%; width: 50%; background: var(--red); transition: width .4s var(--ease-out); }
+    .eval-form { padding: 28px 24px 32px; }
+    .eval-form fieldset { border: 0; display: flex; flex-direction: column; }
+    .eval-form fieldset[hidden] { display: none; }
+    .eval-form legend, .eval-label { font-size: 14px; font-weight: 500; color: var(--ink); margin: 22px 0 10px; padding: 0; }
+    .eval-form fieldset > legend:first-child { margin-top: 0; }
+    .eval-opt { font-weight: 300; color: var(--ink-muted); font-size: 12.5px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; cursor: pointer; }
+    .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .opt span { display: inline-block; padding: 10px 14px; border: 1px solid var(--border-strong); font-size: 13px; color: var(--ink-soft); background: var(--white); transition: border-color .2s, background .2s, color .2s; }
+    .opt:hover span { border-color: var(--red); }
+    .opt input:checked + span { background: var(--red); border-color: var(--red); color: #fff; }
+    .opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .eval-input { width: 100%; padding: 12px 14px; border: 1px solid var(--border-strong); font: inherit; font-size: 14px; color: var(--ink); background: var(--white); border-radius: 0; }
+    .eval-input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(192,39,30,0.10); }
+    textarea.eval-input { resize: vertical; }
+    .eval-error { color: var(--red); font-size: 12.5px; min-height: 18px; margin: 16px 0 4px; }
+    .eval-next { align-self: flex-start; }
+    .eval-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .eval-hidden { position: absolute; left: -9999px; }
+    @media (max-width: 600px) { .eval-form { padding: 22px 18px 26px; } .opt span { font-size: 12.5px; padding: 9px 12px; } }
 
     /* Privacy note */
     .privacy-note {
@@ -248,7 +247,6 @@
       .sidebar-social { padding: 16px 24px; }
       .fields-check { grid-template-columns: 1fr; }
       .form-intro-box { padding: 16px 18px; }
-      .gform-wrapper .gform-topbar { padding: 14px 18px; }
     }
     @media (max-width: 480px) {
       .privacy-note { padding: 12px 14px; }
@@ -435,7 +433,7 @@
           </div>
           <div class="field-check-item">
             <div class="fci-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
-            <span>Presupuesto estimado</span>
+            <span>Terreno disponible</span>
           </div>
           <div class="field-check-item">
             <div class="fci-box"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
@@ -447,39 +445,94 @@
           </div>
         </div>
 
-        <!-- GOOGLE FORM EMBED -->
-        <div class="gform-wrapper reveal reveal-d3">
-          <div class="gform-topbar">
-            <div class="gform-topbar-left">
-              <div class="gform-dot"></div>
-              <span class="gform-title">Formulario de evaluación</span>
+        <!-- FORMULARIO DE EVALUACIÓN (Netlify Forms) -->
+        <div class="eval-wrapper reveal reveal-d3">
+          <div class="eval-topbar">
+            <div class="eval-topbar-left">
+              <div class="eval-dot"></div>
+              <span class="eval-title">Formulario de evaluación</span>
             </div>
-            <span class="gform-badge">Seguro · Privado</span>
+            <span class="eval-step" id="evalStepLabel">Paso 1 de 2</span>
           </div>
-          <!--
-            ╔══════════════════════════════════════════════════════════╗
-            ║  REEMPLAZÁ EL SRC DEL IFRAME CON TU GOOGLE FORM         ║
-            ║                                                          ║
-            ║  Pasos:                                                  ║
-            ║  1. Abrí tu Google Form                                  ║
-            ║  2. Clic en "Enviar" (ícono de avión)                    ║
-            ║  3. Pestaña "<>" (Incorporar HTML)                       ║
-            ║  4. Copiá solo la URL del src                            ║
-            ║  5. Pegala abajo reemplazando el texto de ejemplo        ║
-            ║                                                          ║
-            ║  Formato del src:                                        ║
-            ║  https://docs.google.com/forms/d/e/TU_ID/viewform       ║
-            ║  ?embedded=true                                          ║
-            ╚══════════════════════════════════════════════════════════╝
-          -->
-          <iframe
-            class="gform-iframe"
-            src="https://docs.google.com/forms/d/e/1FAIpQLSfOuKhRgs98iK-iJneE_DOAakxKj5Mrpl1TKl9DhXMQebBJtQ/viewform?embedded=true"
-            title="Formulario de evaluación inicial del proyecto — Grupo DEN"
-            loading="lazy"
-          >
-            Cargando formulario…
-          </iframe>
+          <div class="eval-progress"><div class="eval-progress-bar" id="evalBar"></div></div>
+
+          <form name="evaluacion" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field" id="evalForm" class="eval-form">
+            <input type="hidden" name="form-name" value="evaluacion" />
+            <input type="hidden" name="subject" id="evalSubject" value="Nueva consulta de obra — Grupo DEN" />
+            <input type="hidden" name="prioridad" id="evalPrioridad" value="Normal" />
+            <p class="eval-hidden"><label>No completar: <input name="bot-field" /></label></p>
+
+            <fieldset class="eval-step-panel" data-step="1">
+              <legend>¿Qué tipo de obra querés realizar?</legend>
+              <div class="opts">
+              <label class="opt"><input type="radio" name="tipo_de_obra" value="Vivienda unifamiliar" required /><span>Vivienda unifamiliar</span></label>
+              <label class="opt"><input type="radio" name="tipo_de_obra" value="Vivienda en country o barrio cerrado" /><span>Vivienda en country o barrio cerrado</span></label>
+              <label class="opt"><input type="radio" name="tipo_de_obra" value="Edificio de departamentos" /><span>Edificio de departamentos</span></label>
+              <label class="opt"><input type="radio" name="tipo_de_obra" value="Local comercial u oficina" /><span>Local comercial u oficina</span></label>
+              <label class="opt"><input type="radio" name="tipo_de_obra" value="Galpón o nave industrial" /><span>Galpón o nave industrial</span></label>
+              <label class="opt"><input type="radio" name="tipo_de_obra" value="Ampliación o refacción" /><span>Ampliación o refacción</span></label>
+              <label class="opt"><input type="radio" name="tipo_de_obra" value="Otra" /><span>Otra</span></label>
+              </div>
+
+              <label class="eval-label" for="ubicacion">¿Dónde se ubica la obra?</label>
+              <input class="eval-input" type="text" id="ubicacion" name="ubicacion" placeholder="Ej.: Victoria, Entre Ríos" required autocomplete="address-level2" />
+
+              <legend>¿Ya tenés el terreno o la propiedad?</legend>
+              <div class="opts">
+              <label class="opt"><input type="radio" name="terreno" value="Sí, es mío" required /><span>Sí, es mío</span></label>
+              <label class="opt"><input type="radio" name="terreno" value="Sí, estoy en proceso de compra" /><span>Sí, estoy en proceso de compra</span></label>
+              <label class="opt"><input type="radio" name="terreno" value="No, todavía lo estoy buscando" /><span>No, todavía lo estoy buscando</span></label>
+              <label class="opt"><input type="radio" name="terreno" value="No aplica (ampliación o refacción)" /><span>No aplica (ampliación o refacción)</span></label>
+              </div>
+
+              <legend>Superficie aproximada</legend>
+              <div class="opts">
+              <label class="opt"><input type="radio" name="superficie" value="Hasta 80 m²" required /><span>Hasta 80 m²</span></label>
+              <label class="opt"><input type="radio" name="superficie" value="Entre 80 y 150 m²" /><span>Entre 80 y 150 m²</span></label>
+              <label class="opt"><input type="radio" name="superficie" value="Entre 150 y 300 m²" /><span>Entre 150 y 300 m²</span></label>
+              <label class="opt"><input type="radio" name="superficie" value="Más de 300 m²" /><span>Más de 300 m²</span></label>
+              <label class="opt"><input type="radio" name="superficie" value="Todavía no lo sé" /><span>Todavía no lo sé</span></label>
+              </div>
+
+              <legend>¿Cuándo te gustaría empezar?</legend>
+              <div class="opts">
+              <label class="opt"><input type="radio" name="inicio" value="En menos de 3 meses" required /><span>En menos de 3 meses</span></label>
+              <label class="opt"><input type="radio" name="inicio" value="Entre 3 y 6 meses" /><span>Entre 3 y 6 meses</span></label>
+              <label class="opt"><input type="radio" name="inicio" value="En más de 6 meses" /><span>En más de 6 meses</span></label>
+              <label class="opt"><input type="radio" name="inicio" value="Todavía no lo sé" /><span>Todavía no lo sé</span></label>
+              </div>
+
+              <p class="eval-error" id="evalError1" role="alert"></p>
+              <button type="button" class="btn btn--red eval-next" id="evalNext">
+                Continuar
+                <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </button>
+            </fieldset>
+
+            <fieldset class="eval-step-panel" data-step="2" hidden>
+              <legend>¿Cómo te contactamos?</legend>
+              <label class="eval-label" for="nombre">Nombre y apellido</label>
+              <input class="eval-input" type="text" id="nombre" name="nombre" required autocomplete="name" />
+
+              <label class="eval-label" for="whatsapp">WhatsApp</label>
+              <input class="eval-input" type="tel" id="whatsapp" name="whatsapp" placeholder="Ej.: 343 6123456" required autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{8,}" />
+
+              <label class="eval-label" for="email">Correo electrónico <span class="eval-opt">(opcional)</span></label>
+              <input class="eval-input" type="email" id="email" name="email" autocomplete="email" />
+
+              <label class="eval-label" for="mensaje">Contanos algo más de tu proyecto <span class="eval-opt">(opcional)</span></label>
+              <textarea class="eval-input" id="mensaje" name="mensaje" rows="4"></textarea>
+
+              <p class="eval-error" id="evalError2" role="alert"></p>
+              <div class="eval-actions">
+                <button type="button" class="btn btn--outline eval-back" id="evalBack">Volver</button>
+                <button type="submit" class="btn btn--red">
+                  Enviar consulta
+                  <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </button>
+              </div>
+            </fieldset>
+          </form>
         </div>
 
         <div class="privacy-note reveal reveal-d4">
@@ -571,6 +624,40 @@
       els.forEach(function(el){io.observe(el);});
     } else {els.forEach(function(el){el.classList.add('visible');});}
     
+  })();
+
+  /* Formulario de evaluación: pasos, validación y prioridad */
+  (function(){
+    var form = document.getElementById('evalForm'); if(!form) return;
+    var panels = form.querySelectorAll('.eval-step-panel');
+    var label = document.getElementById('evalStepLabel'), bar = document.getElementById('evalBar');
+    function show(n){
+      panels.forEach(function(p){ p.hidden = p.dataset.step !== String(n); });
+      label.textContent = 'Paso ' + n + ' de 2'; bar.style.width = (n === 1 ? '50%' : '100%');
+      form.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function val(name){ var el = form.querySelector('[name="'+name+'"]:checked') || form.querySelector('[name="'+name+'"]:not([type=radio])'); return el ? el.value.trim() : ''; }
+    var step1 = [['tipo_de_obra','el tipo de obra'],['ubicacion','dónde se ubica la obra'],['terreno','si tenés el terreno'],['superficie','la superficie aproximada'],['inicio','cuándo querés empezar']];
+    document.getElementById('evalNext').addEventListener('click', function(){
+      var falta = step1.filter(function(f){ return !val(f[0]); }).map(function(f){ return f[1]; });
+      var err = document.getElementById('evalError1');
+      if (falta.length){ err.textContent = 'Falta completar: ' + falta.join(', ') + '.'; return; }
+      err.textContent = ''; show(2);
+    });
+    document.getElementById('evalBack').addEventListener('click', function(){ show(1); });
+    form.addEventListener('submit', function(e){
+      var err = document.getElementById('evalError2');
+      if (!form.checkValidity()){ e.preventDefault(); err.textContent = 'Revisá tu nombre y un número de WhatsApp válido.'; form.reportValidity(); return; }
+      var prioritaria = val('terreno') === 'Sí, es mío' && val('inicio') === 'En menos de 3 meses';
+      document.getElementById('evalPrioridad').value = prioritaria ? 'Prioritaria' : 'Normal';
+      document.getElementById('evalSubject').value = (prioritaria ? '[PRIORITARIA] ' : '') + 'Consulta: ' + val('tipo_de_obra') + ' en ' + val('ubicacion') + ' — ' + val('nombre');
+      try {
+        sessionStorage.setItem('grupoden_consulta', JSON.stringify({
+          nombre: val('nombre'), tipo: val('tipo_de_obra'), ubicacion: val('ubicacion'),
+          terreno: val('terreno'), superficie: val('superficie'), inicio: val('inicio')
+        }));
+      } catch(_) {}
+    });
   })();
   </script>
 </body>
